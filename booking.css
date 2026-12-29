@@ -446,6 +446,9 @@
   .slip-title-main::after { display: none; }
 }
 
+/* ========= Turnstile captcha ========= */
+.slip-captcha { margin-top: 4px; }
+
 /* ========= Validation errors ========= */
 .field-err {
   margin: 4px 0 0;
