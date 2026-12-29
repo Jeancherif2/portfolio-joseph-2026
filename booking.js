@@ -17,7 +17,6 @@
   // ========= Typewriter title =========
   const titleEl = $("#slip-title .slip-title-main");
   if (titleEl) {
-    const text = titleEl.dataset.tw || "";
     titleEl.textContent = "";
     let typed = false;
     const io = new IntersectionObserver((entries) => {
@@ -27,6 +26,8 @@
           form.classList.add("is-enter");
           let i = 0;
           const tick = () => {
+            // Read the text at each step: the language may have been switched since page load.
+            const text = titleEl.dataset.tw || "";
             titleEl.textContent = text.slice(0, i);
             i++;
             if (i <= text.length) setTimeout(tick, 60 + Math.random() * 40);
@@ -56,6 +57,13 @@
   setInterval(tickClock, 1000); tickClock();
 
   // ========= Error helpers =========
+  // Error text in the current language (locales.js → booking.err*), French fallback if i18next is unavailable.
+  function tr(key, fallback) {
+    const full = "booking." + key;
+    const val = window.i18next ? window.i18next.t(full) : "";
+    return val && val !== full ? val : fallback;
+  }
+
   function showFieldError(fieldId, message) {
     const input = $(`#${fieldId}`);
     const field = input?.closest("[data-field]");
@@ -157,9 +165,9 @@
     // ── Yup validation (lazy — safe if CDN fails) ──
     if (window.yup) {
       const schema = yup.object({
-        name:    yup.string().trim().min(2, "Nom trop court").required("Nom requis"),
-        email:   yup.string().trim().email("Email invalide").required("Email requis"),
-        message: yup.string().trim().min(10, "Message trop court (10 car. min)").required("Message requis"),
+        name:    yup.string().trim().min(2, tr("errNameShort", "Nom trop court")).required(tr("errNameRequired", "Nom requis")),
+        email:   yup.string().trim().email(tr("errEmailInvalid", "Email invalide")).required(tr("errEmailRequired", "Email requis")),
+        message: yup.string().trim().min(10, tr("errMsgShort", "Message trop court (10 car. min)")).required(tr("errMsgRequired", "Message requis")),
       });
       try {
         await schema.validate(data, { abortEarly: false });
@@ -173,9 +181,9 @@
     } else {
       // Fallback si Yup CDN non chargé
       const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!data.name.trim())    { showFieldError("f-name",  "Nom requis");      return; }
-      if (!emailRe.test(data.email.trim())) { showFieldError("f-email", "Email invalide"); return; }
-      if (!data.message.trim()) { showFieldError("f-msg",   "Message requis");  return; }
+      if (!data.name.trim())    { showFieldError("f-name",  tr("errNameRequired", "Nom requis"));      return; }
+      if (!emailRe.test(data.email.trim())) { showFieldError("f-email", tr("errEmailInvalid", "Email invalide")); return; }
+      if (!data.message.trim()) { showFieldError("f-msg",   tr("errMsgRequired", "Message requis"));  return; }
     }
 
     // ── Anti-bot token ──
@@ -183,7 +191,7 @@
       ? window.turnstile.getResponse(tsWidgetId)
       : "";
     if (!token) {
-      showFieldError("f-captcha", "Vérification anti-robot requise — patientez ou rechargez la page.");
+      showFieldError("f-captcha", tr("errCaptcha", "Vérification anti-robot requise — patientez ou rechargez la page."));
       return;
     }
     data.turnstileToken = token;
@@ -213,7 +221,7 @@
       console.error("Booking send error:", err);
       if (!(err instanceof Error && /^HTTP /.test(err.message))) resetTurnstile();
       setBtnState("error");
-      showFieldError("f-msg", "Erreur d'envoi — réessayez ou écrivez directement.");
+      showFieldError("f-msg", tr("errSend", "Erreur d'envoi — réessayez ou écrivez directement."));
       // Reset button after 3s so user can retry
       setTimeout(() => setBtnState("idle"), 3000);
     }
