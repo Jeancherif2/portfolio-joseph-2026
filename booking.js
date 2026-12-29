@@ -115,6 +115,8 @@
         tsWidgetId = window.turnstile.render("#f-captcha", {
           sitekey: siteKey,
           theme: "light",
+          // Keep the form clean: the badge only shows when Cloudflare needs the visitor to interact.
+          appearance: "interaction-only",
           callback: () => {
             const field = $("#f-captcha")?.closest("[data-field]");
             field?.classList.remove("has-error");
