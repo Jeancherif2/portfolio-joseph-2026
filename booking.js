@@ -97,6 +97,45 @@
     }
   }
 
+  // ========= Cloudflare Turnstile =========
+  let tsWidgetId = null;
+
+  function resetTurnstile() {
+    if (tsWidgetId !== null && window.turnstile) window.turnstile.reset(tsWidgetId);
+  }
+
+  async function initTurnstile() {
+    try {
+      const res = await fetch("/api/turnstile");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const { siteKey } = await res.json();
+      if (!siteKey) throw new Error("site key manquante");
+
+      window.__onTurnstileLoad = () => {
+        tsWidgetId = window.turnstile.render("#f-captcha", {
+          sitekey: siteKey,
+          theme: "light",
+          // Keep the form clean: the badge only shows when Cloudflare needs the visitor to interact.
+          appearance: "interaction-only",
+          callback: () => {
+            const field = $("#f-captcha")?.closest("[data-field]");
+            field?.classList.remove("has-error");
+            field?.querySelector(".field-err")?.remove();
+          },
+        });
+      };
+
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__onTurnstileLoad";
+      s.async = true;
+      s.defer = true;
+      document.head.appendChild(s);
+    } catch (err) {
+      console.error("Turnstile init error:", err);
+    }
+  }
+  initTurnstile();
+
   // ========= Submit =========
   const success = $("#slip-success");
   const stName  = $("#st-name");
@@ -139,6 +178,16 @@
       if (!data.message.trim()) { showFieldError("f-msg",   "Message requis");  return; }
     }
 
+    // ── Anti-bot token ──
+    const token = tsWidgetId !== null && window.turnstile
+      ? window.turnstile.getResponse(tsWidgetId)
+      : "";
+    if (!token) {
+      showFieldError("f-captcha", "Vérification anti-robot requise — patientez ou rechargez la page.");
+      return;
+    }
+    data.turnstileToken = token;
+
     // ── Send ──
     setBtnState("sending");
 
@@ -148,6 +197,9 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
+
+      // Tokens are single-use: always get a fresh one for the next attempt.
+      resetTurnstile();
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
@@ -159,6 +211,7 @@
       }
     } catch (err) {
       console.error("Booking send error:", err);
+      if (!(err instanceof Error && /^HTTP /.test(err.message))) resetTurnstile();
       setBtnState("error");
       showFieldError("f-msg", "Erreur d'envoi — réessayez ou écrivez directement.");
       // Reset button after 3s so user can retry
@@ -169,6 +222,7 @@
   // ========= Reset =========
   $("#st-reset")?.addEventListener("click", () => {
     form.reset();
+    resetTurnstile();
     clearErrors();
     setBtnState("idle");
     if (msgCount) msgCount.textContent = "0";
