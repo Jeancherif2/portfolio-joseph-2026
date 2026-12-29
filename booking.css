@@ -38,7 +38,8 @@
   padding-bottom: 14px;
   border-bottom: 1px solid rgba(26, 23, 20, 0.12);
   margin-bottom: 28px;
-  font: 500 11px/1 ui-monospace, monospace;
+  /* fonts and sizes come from the site's shared type scale (styles.css :root) */
+  font: 500 var(--fs-label, 12px)/1 var(--ff-mono, "IBM Plex Mono", monospace);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(26, 23, 20, 0.55);
@@ -57,9 +58,9 @@
 
 .slip-title-main {
   display: block;
-  font-family: var(--font-display, "Fraunces", serif);
+  font-family: var(--ff-display, "Space Grotesk", sans-serif);
   font-weight: 400;
-  font-size: clamp(38px, 6vw, 64px);
+  font-size: var(--fs-subtitle, clamp(28px, 3.2vw, 52px));
   line-height: 0.98;
   letter-spacing: -0.02em;
   color: var(--ink, #1a1714);
@@ -74,7 +75,9 @@
 @keyframes caret { 50% { opacity: 0; } }
 
 .slip-title-sub {
-  font-size: 14px;
+  font-family: var(--ff-display, "Space Grotesk", sans-serif);
+  font-size: var(--fs-small, 14px);
+  font-weight: 400;
   line-height: 1.5;
   color: rgba(26, 23, 20, 0.6);
   max-width: 48ch;
@@ -109,7 +112,7 @@
   padding: 8px 16px;
   border: 1px solid rgba(26, 23, 20, 0.2);
   border-radius: 999px;
-  font-size: 13px;
+  font-size: var(--fs-small, 14px);
   font-weight: 500;
   color: rgba(26, 23, 20, 0.7);
   transition: all 0.2s ease;
@@ -144,7 +147,7 @@
 
 .field-k {
   display: block;
-  font: 500 12px/1 ui-monospace, monospace;
+  font: 500 var(--fs-label, 12px)/1 var(--ff-mono, "IBM Plex Mono", monospace);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba(26, 23, 20, 0.6);
@@ -164,7 +167,8 @@
   border: 0;
   border-bottom: 1px solid rgba(26, 23, 20, 0.2);
   padding: 10px 0 10px;
-  font: 400 16px/1.4 var(--font-body, "Inter", system-ui, sans-serif);
+  /* 16px minimum: below that, iPhones zoom into the field on focus */
+  font: 400 16px/1.4 var(--ff-display, "Space Grotesk", system-ui, sans-serif);
   color: var(--ink, #1a1714);
   transition: border-color 0.2s ease;
   border-radius: 0;
@@ -194,7 +198,7 @@
   position: absolute;
   right: 0;
   bottom: -18px;
-  font: 500 10px/1 ui-monospace, monospace;
+  font: 500 var(--fs-micro, 10px)/1 var(--ff-mono, "IBM Plex Mono", monospace);
   letter-spacing: 0.08em;
   color: rgba(26, 23, 20, 0.35);
 }
@@ -212,7 +216,7 @@
 }
 
 .slip-alt {
-  font-size: 13px;
+  font-size: var(--fs-small, 14px);
   color: rgba(26, 23, 20, 0.6);
   text-decoration: none;
   border-bottom: 1px solid rgba(26, 23, 20, 0.2);
@@ -233,7 +237,7 @@
   color: var(--paper, #f4ece2);
   border: 0;
   border-radius: 999px;
-  font: 500 14px/1 var(--font-body, "Inter", system-ui, sans-serif);
+  font: 500 var(--fs-small, 14px)/1 var(--ff-display, "Space Grotesk", system-ui, sans-serif);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -325,14 +329,15 @@
 
 .st-title {
   margin: 0;
-  font-family: var(--font-display, "Fraunces", serif);
+  font-family: var(--ff-display, "Space Grotesk", sans-serif);
+  font-weight: 400;
   font-size: 28px;
   line-height: 1.1;
   color: var(--ink, #1a1714);
 }
 .st-desc {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-small, 14px);
   line-height: 1.5;
   color: rgba(26, 23, 20, 0.7);
 }
@@ -344,7 +349,7 @@
   border: 1px solid rgba(26, 23, 20, 0.3);
   border-radius: 999px;
   padding: 10px 18px;
-  font: 500 13px/1 var(--font-body, "Inter", system-ui, sans-serif);
+  font: 500 var(--fs-small, 14px)/1 var(--ff-display, "Space Grotesk", system-ui, sans-serif);
   color: var(--ink, #1a1714);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -380,14 +385,14 @@
 }
 
 .aside-k {
-  font: 500 11px/1 ui-monospace, monospace;
+  font: 500 var(--fs-label, 12px)/1 var(--ff-mono, "IBM Plex Mono", monospace);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(26, 23, 20, 0.5);
 }
 
 .aside-mail {
-  font-size: 15px;
+  font-size: var(--fs-small, 14px);
   color: var(--ink, #1a1714);
   text-decoration: none;
   border-bottom: 1px solid rgba(26, 23, 20, 0.2);
@@ -399,13 +404,13 @@
 
 .aside-p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-small, 14px);
   line-height: 1.5;
   color: rgba(26, 23, 20, 0.75);
 }
 
 .aside-clock-v {
-  font: 500 15px/1 ui-monospace, monospace;
+  font: 500 var(--fs-small, 14px)/1 var(--ff-mono, "IBM Plex Mono", monospace);
   font-variant-numeric: tabular-nums;
   color: var(--ink, #1a1714);
   letter-spacing: 0.05em;
@@ -452,10 +457,10 @@
 /* ========= Validation errors ========= */
 .field-err {
   margin: 4px 0 0;
-  font-size: 0.72rem;
+  font-size: var(--fs-label, 12px);
   letter-spacing: 0.04em;
   color: #c0392b;
-  font-family: var(--mono, "IBM Plex Mono", monospace);
+  font-family: var(--ff-mono, "IBM Plex Mono", monospace);
 }
 
 [data-field].has-error input,

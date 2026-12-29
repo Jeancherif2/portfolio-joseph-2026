@@ -99,6 +99,10 @@
   function applyLang(lang) {
     state.lang = lang;
     i18next.changeLanguage(lang);
+    // Keep the declared page language and the tab title in step with the chosen language
+    document.documentElement.lang = lang;
+    const pageTitle = t("hero.pageTitle");
+    if (pageTitle && pageTitle !== "hero.pageTitle") document.title = pageTitle;
     $$(".lang-switch button").forEach(b => b.classList.toggle("is-active", b.dataset.lang === lang));
     $$("[data-i18n]").forEach(el => {
       const raw = el.dataset.i18n;
@@ -224,7 +228,7 @@
 
   // ========= MP3 PLAYER =========
   const TRACKS = [
-    { title: "Wendigo Hunt", descKey: "tracks.t1_desc", tagsKey: "tracks.t1_tags", duration: "2:19", key: "D min", art: "assets/web/artwork-wendigo.webp", audio: "assets/Wendigo_Tease.wav", spotify: "https://orcd.co/josephsarenhes_wendigohunt", apple: "https://orcd.co/josephsarenhes_wendigohunt", yt: "https://orcd.co/josephsarenhes_wendigohunt" },
+    { title: "Wendigo Hunt", descKey: "tracks.t1_desc", tagsKey: "tracks.t1_tags", duration: "2:19", key: "D min", art: "assets/web/artwork-wendigo.webp", audio: "assets/Wendigo_Tease.wav", spotify: "https://open.spotify.com/intl-fr/artist/4g7QLxX095oFoEkc88tpW1", apple: "https://music.apple.com/ca/artist/joseph-sarenhes/1521718003", amazon: "https://music.amazon.ca/artists/B08C6X9D87?ref=dm_sh_EYcQm7svQt5FA6qEbZJf023lg", soundcloud: "https://soundcloud.com/joseph-sarenhes" },
   ];
 
   let mp3Idx = 0;
@@ -305,20 +309,18 @@
   function loadTrack() {
     const trk = TRACKS[mp3Idx];
     if (!trk) return;
-    const lenKey  = t("player.lenKey");
     const trackWord = t("player.trackWord");
     $("#track-title").textContent = trk.title;
     $("#track-desc").textContent  = t(trk.descKey);
     $("#track-index").textContent = `${trackWord} ${String(mp3Idx + 1).padStart(2, "0")} / ${String(TRACKS.length).padStart(2, "0")}`;
     if (mp3Counter) mp3Counter.textContent = `${String(mp3Idx + 1).padStart(2, "0")} / ${String(TRACKS.length).padStart(2, "0")}`;
-    $("#track-meta").innerHTML = `<span><span class="mk">${lenKey}</span> ${trk.duration}</span>`;
-    $("#track-tags").innerHTML = t(trk.tagsKey).split(" \u00b7 ").map(x => `<li>${x}</li>`).join("");
     $("#time-dur").textContent = trk.duration;
     $("#time-cur").textContent = "0:00";
     if (vinylArt) vinylArt.src = trk.art;
     $("#lnk-spotify").href = trk.spotify;
     $("#lnk-apple").href = trk.apple;
-    $("#lnk-yt").href = trk.yt;
+    $("#lnk-amazon").href = trk.amazon;
+    $("#lnk-soundcloud").href = trk.soundcloud;
     if (trk.audio) { audioEl.src = trk.audio; audioEl.load(); }
     drawWaveform(mp3Idx + 1);
     renderQueue();
@@ -530,6 +532,9 @@
       `;
       galleryTrack.appendChild(card);
     });
+    // The photo count follows the real number of cards
+    const galCount = $("#gal-count");
+    if (galCount) galCount.textContent = `${GALLERY_DATA.length} PHOTOS`;
   }
 
   if (galleryTrack) {

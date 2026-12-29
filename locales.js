@@ -7,17 +7,21 @@ window.LOCALES = {
       // ── Nav & Menu ──────────────────────────────────────────
       nav: {
         about:    "À propos",
-        heritage: "Héritage",
+        heritage: "Story",
         gallery:  "Galerie",
         work:     "Œuvres",
+        services: "Services",
+        press:    "Presse",
         contact:  "Contact",
         langLabel: "Langue",
       },
       menu: {
         about:    "À propos",
-        heritage: "Héritage",
+        heritage: "Story",
         gallery:  "Galerie",
         work:     "Œuvres",
+        services: "Services",
+        press:    "Presse",
         news:     "Actualités",
         contact:  "Contact",
         follow:   "SUIVRE",
@@ -27,9 +31,10 @@ window.LOCALES = {
       // ── Hero ────────────────────────────────────────────────
       hero: {
         tag:      "— Afro · Autochtone · Wendake",
+        pageTitle: "Joseph Sarenhes — Artiste multidisciplinaire",
         tagSub:   "Artiste multidisciplinaire · EST. 2019",
         subtitle: "chanteur · rappeur · musicien · production musicale",
-        meaning:  "Ƒ SIGNIFICATION",
+        meaning:  "Ɔ SIGNIFICATION",
         col1_k:   "01 — Sens",
         col1_v:   "« L'arbre à la plus haute cime » — en langue wendat.",
         col2_k:   "02 — Pratique",
@@ -46,9 +51,6 @@ window.LOCALES = {
       // ── About ───────────────────────────────────────────────
       about: {
         secName:   "À propos",
-        ovr1:      "est un",
-        lead:      "Artiste afro-autochtone",
-        ovr2:      "originaire de",
         p1:        "Nommé Révélation musicale de l'année Radio-Canada (2023–2024), artiste vedette RBCxMusic First Up (2023) et lauréat du Mois de l'histoire des Noirs par la Ville de Montréal (2024), Joseph a également reçu la distinction Révélation Diaspora aux VDMG en Afrique. Bien qu'au balbutiement de sa carrière, sa musique totalise plus de <strong>5,1 millions de streams et de vues</strong> à ce jour.",
         p2:        "MC dynamique, chanteur et multi-instrumentiste, il joue du piano, de la guitare et des percussions africaines, et a ouvert pour des artistes comme <em>The Black Eyed Peas</em>, <em>Rick Ross</em>, et bien d'autres. Sur scène, Joseph est souvent rejoint par des danseurs autochtones et africains en tenues traditionnelles, fusionnant rythmes ancestraux et mouvements contemporains pour créer des expériences scéniques aussi frappantes visuellement que musicalement.",
         p3:        "Joseph Sarenhes est un artiste québécois d'origine <strong>guinéenne</strong> et <strong>autochtone (Nation Wendat)</strong>, dont la musique évolue entre hip-hop et R&B. En fusionnant genres contemporains et éléments afro-autochtones, il a forgé une identité musicale qui lui est propre, ancrée dans l'héritage, mais résolument moderne.",
@@ -59,12 +61,15 @@ window.LOCALES = {
         stat2:     "Instruments",
         stat3:     "Continents<br/>sanguins",
         stat4:     "Révélation<br/>Radio-Canada",
+        photoAlt:  "Joseph Sarenhes — portrait de presse Wendigo, crédit Johanne The Bee",
       },
       // ── Heritage ────────────────────────────────────────────
       heritage: {
-        secName:   "Héritage",
+        secName:   "Story",
+        photoAlt:  "Sur scène, guitare en main derrière un piano à queue, sous des projecteurs violets",
+        photoCap:  "Sur scène",
         lede:      "Production musicale, la genèse ...",
-        body_p1:   "Complétant son art se trouve la production musicale de Joseph, qui constitue l'épine dorsale de son travail créatif. Avant même de monter sur scène, Joseph est d'abord entré dans la salle par la production musicale. Après des études universitaires en théorie musicale, il a produit pour des projets et institutions majeurs tels que le <em>5th Avenue Theatre</em> et le <em>Grand Théâtre de Québec</em>, ainsi que pour des marques renommées comme la <em>NBA</em>, <em>Canada Goose</em> et <em>Télé-Québec</em>. En fusionnant son héritage culturel avec des techniques de production modernes, Joseph a développé un son qui lui est incontestablement propre. Cette fusion rare l'a rapidement imposé comme un producteur et compositeur de premier plan. Polyvalent et profondément ancré dans son art, il parle le langage de la production avec aisance, faisant le pont entre vision artistique et maîtrise technique.",
+        body_p1:   "La production musicale de Joseph est l'épine dorsale de son travail créatif. Avant même de monter sur scène, Joseph est d'abord entré dans la salle par la production musicale. Après des études universitaires en théorie musicale, il a produit pour des projets et institutions majeurs tels que le <em>5th Avenue Theatre</em> et le <em>Grand Théâtre de Québec</em>, ainsi que pour des marques renommées comme la <em>NBA</em>, <em>Canada Goose</em> et <em>Télé-Québec</em>. En fusionnant son héritage culturel avec des techniques de production modernes, Joseph a développé un son qui lui est incontestablement propre. Cette fusion rare l'a rapidement imposé comme un producteur et compositeur de premier plan. Polyvalent et profondément ancré dans son art, il parle le langage de la production avec aisance, faisant le pont entre vision artistique et maîtrise technique.",
         body_p2:   "Alors qu'il entame le prochain chapitre de sa carrière à tout niveau, Joseph Sarenhes entre dans une ère extraordinaire. La production et la composition musicale de Joseph Sarenhes dépassent largement les cadres traditionnels de la télévision et du théâtre. Il entame désormais une nouvelle étape de son parcours en collaborant avec des orchestres à travers le monde, afin de créer des œuvres et des expériences inédites, à la croisée des cultures et des formes artistiques.",
         body_p3:   "Dès l'été 2026, ce travail prendra vie sur scène. Une première présentation aura lieu à Montréal, le <strong>20 juin</strong>, au <em>Théâtre de Verdure</em>, en collaboration avec l'<em>Orchestre Obiora</em>. À travers cette rencontre entre musiques classique, afro et autochtone, le public sera invité à voyager au cœur des tempêtes indomptables et des rivières incomprises qui habitent Joseph. Un projet à voir, mais surtout à vivre.",
       },
@@ -76,18 +81,21 @@ window.LOCALES = {
       },
       // ── MP3 Player ──────────────────────────────────────────
       player: {
-        kicker:    "/03 · Œuvres choisies",
-        title:     "EN CE MOMENT",
-        accent:    "EN ÉCOUTE",
+        kicker:    "/01 · Œuvres choisies",
+        title:     "ÉCOUTER",
+        accent:    "MAINTENANT",
         trackWord: "PISTE",
         yearKey:   "ANNÉE",
         lenKey:    "DURÉE",
+        prev:      "Précédent",
+        playPause: "Lecture / Pause",
+        next:      "Suivant",
       },
       // ── Services ────────────────────────────────────────────
       services: {
         secName:   "Ce que je fais",
         a_h:       "Composition & production",
-        a_p:       "Compositon et production musicale, arrangement live, direction artistique",
+        a_p:       "Composition et production musicale, arrangement live, direction artistique",
         b_h:       "Performance live",
         b_p:       "Formats solo, duo, trio ou grand ensemble avec musiciens et danseurs",
         c_h:       "Collaborations",
@@ -190,6 +198,14 @@ window.LOCALES = {
         managementK: "Management",
         basedK:      "Basé à",
         timeK:       "Heure locale",
+        errNameShort:    "Nom trop court",
+        errNameRequired: "Nom requis",
+        errEmailInvalid: "Email invalide",
+        errEmailRequired: "Email requis",
+        errMsgShort:     "Message trop court (10 car. min)",
+        errMsgRequired:  "Message requis",
+        errCaptcha:      "Vérification anti-robot requise — patientez ou rechargez la page.",
+        errSend:         "Erreur d'envoi — réessayez ou écrivez directement.",
       },
       // ── Marquee ─────────────────────────────────────────────
       marquee: {
@@ -211,17 +227,21 @@ window.LOCALES = {
       // ── Nav & Menu ──────────────────────────────────────────
       nav: {
         about:    "About",
-        heritage: "Heritage",
+        heritage: "Story",
         gallery:  "Gallery",
         work:     "Work",
+        services: "Services",
+        press:    "Press",
         contact:  "Contact",
         langLabel: "Language",
       },
       menu: {
         about:    "About",
-        heritage: "Heritage",
+        heritage: "Story",
         gallery:  "Gallery",
         work:     "Work",
+        services: "Services",
+        press:    "Press",
         news:     "News",
         contact:  "Contact",
         follow:   "FOLLOW",
@@ -231,9 +251,10 @@ window.LOCALES = {
       // ── Hero ────────────────────────────────────────────────
       hero: {
         tag:      "— Afro · Autochtone · Wendake",
+        pageTitle: "Joseph Sarenhes — Multidisciplinary Artist",
         tagSub:   "Multidisciplinary Artist · EST. 2019",
         subtitle: " singer · rapper · musician · music production",
-        meaning:  "Ƒ MEANING",
+        meaning:  "Ɔ MEANING",
         col1_k:   "01 — Meaning",
         col1_v:   '"The tree with the highest crown" — in Wendat language.',
         col2_k:   "02 — Practice",
@@ -250,9 +271,6 @@ window.LOCALES = {
       // ── About ───────────────────────────────────────────────
       about: {
         secName:   "About",
-        ovr1:      "is an",
-        lead:      "Afro-Indigenous artist",
-        ovr2:      "from",
         p1:        "Named Radio-Canada Musical Revelation of the Year (2023–2024), RBCxMusic First Up Featured Artist (2023), and Black History Month Laureate by the City of Montreal (2024), Joseph has also received the Revelation Diaspora distinction at the VDMG in Africa. Though still at the dawn of his career, his music has already amassed over <strong>5.1 million streams and views</strong> to date.",
         p2:        "A dynamic MC, singer, and multi-instrumentalist, he performs on piano, guitar, and African percussion, and has opened for artists including <em>The Black Eyed Peas</em>, <em>Rick Ross</em>, and many more. On stage, Joseph is often joined by Indigenous and African dancers in traditional regalia, merging ancestral rhythms with contemporary movement to craft live experiences as visually striking as they are musically compelling.",
         p3:        "Joseph Sarenhes is a Quebec-based artist of <strong>Guinean</strong> and <strong>Indigenous (Wendat Nation)</strong> descent, whose music moves between hip-hop and R&B. By blending contemporary genres with Afro-Indigenous elements, he has forged a musical identity entirely his own — rooted in heritage, yet resolutely modern.",
@@ -263,12 +281,15 @@ window.LOCALES = {
         stat2:     "Instruments",
         stat3:     "Blood<br/>continents",
         stat4:     "Radio-Canada<br/>Breakthrough",
+        photoAlt:  "Joseph Sarenhes — Wendigo press portrait, credit Johanne The Bee",
       },
       // ── Heritage ────────────────────────────────────────────
       heritage: {
-        secName:   "Heritage",
+        secName:   "Story",
+        photoAlt:  "On stage, guitar in hand behind a grand piano, under purple stage lights",
+        photoCap:  "On stage",
         lede:      "Music production, the genesis ...",
-        body_p1:   "Complementing his artistry is Joseph's music production, which forms the backbone of his creative work. Before ever stepping onto the stage, Joseph first entered the room through music production. After university studies in music theory, he went on to produce for major projects and institutions such as <em>The 5th Avenue Theatre</em> and <em>Le Grand Théâtre de Québec</em>, as well as for renowned brands including the <em>NBA</em>, <em>Canada Goose</em>, and <em>Télé-Québec</em>. By blending his cultural heritage with modern production techniques, Joseph has developed a sound that is unmistakably his own. This rare fusion quickly established him as a standout producer and composer. Versatile and deeply grounded in his craft, he speaks the language of production with ease, seamlessly bridging artistic vision and technical mastery.",
+        body_p1:   "Joseph's music production is the backbone of his creative work. Before ever stepping onto the stage, Joseph first entered the room through music production. After university studies in music theory, he went on to produce for major projects and institutions such as <em>The 5th Avenue Theatre</em> and <em>Le Grand Théâtre de Québec</em>, as well as for renowned brands including the <em>NBA</em>, <em>Canada Goose</em>, and <em>Télé-Québec</em>. By blending his cultural heritage with modern production techniques, Joseph has developed a sound that is unmistakably his own. This rare fusion quickly established him as a standout producer and composer. Versatile and deeply grounded in his craft, he speaks the language of production with ease, seamlessly bridging artistic vision and technical mastery.",
         body_p2:   "As he embarks on the next chapter of his career at every level, Joseph Sarenhes is entering an extraordinary era. His music production and composition reach far beyond the traditional frameworks of television and theatre. He is now beginning a new stage of his journey by collaborating with orchestras around the world, creating unprecedented works and experiences at the crossroads of cultures and artistic forms.",
         body_p3:   "Starting in the summer of 2026, this work will come to life on stage. A first presentation will take place in Montreal on <strong>June 20th</strong>, at the <em>Théâtre de Verdure</em>, in collaboration with the <em>Orchestre Obiora</em>. Through this meeting of classical, Afro, and Indigenous music, audiences will be invited to journey into the heart of the untameable storms and misunderstood rivers that inhabit Joseph. A project to witness — but above all, to experience.",
       },
@@ -280,12 +301,15 @@ window.LOCALES = {
       },
       // ── MP3 Player ──────────────────────────────────────────
       player: {
-        kicker:    "/03 · Selected Works",
-        title:     "NOW",
-        accent:    "PLAYING",
+        kicker:    "/01 · Selected Works",
+        title:     "LISTEN",
+        accent:    "RIGHT NOW",
         trackWord: "TRACK",
         yearKey:   "YEAR",
         lenKey:    "LEN",
+        prev:      "Previous",
+        playPause: "Play / Pause",
+        next:      "Next",
       },
       // ── Services ────────────────────────────────────────────
       services: {
@@ -295,7 +319,7 @@ window.LOCALES = {
         b_h:       "Live performance",
         b_p:       "Solo, duo, trio or large ensemble formats with percussionists, musicians and dancers",
         c_h:       "Collaborations",
-        c_p:       "Évents, TV, trilingual approach (French, English, Spanish).",
+        c_p:       "Events, TV, trilingual approach (French, English, Spanish).",
         d_h:       "Transmission",
         d_p:       "Workshops, panels in schools and other",
       },
@@ -394,6 +418,14 @@ window.LOCALES = {
         managementK: "Management",
         basedK:      "Based in",
         timeK:       "Local time",
+        errNameShort:    "Name too short",
+        errNameRequired: "Name required",
+        errEmailInvalid: "Invalid email",
+        errEmailRequired: "Email required",
+        errMsgShort:     "Message too short (10 characters min.)",
+        errMsgRequired:  "Message required",
+        errCaptcha:      "Anti-bot check required — wait a moment or reload the page.",
+        errSend:         "Sending failed — try again or write directly.",
       },
       // ── Marquee ─────────────────────────────────────────────
       marquee: {
