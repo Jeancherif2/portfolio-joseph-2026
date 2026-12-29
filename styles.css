@@ -1375,7 +1375,7 @@ section.hero {
 /* ================= GALLERY ================= */
 .gallery {
   position: relative;
-  height: 400vh; /* scroll distance that drives the horizontal track (was 700vh: 2x faster) */
+  height: 250vh; /* scroll distance that drives the horizontal track (was 700vh: 4x faster) */
   background: #12100e;
   z-index: 5;
 }
@@ -1955,7 +1955,7 @@ section.hero {
   .menu-foot { grid-template-columns: 1fr; }
 
   /* gallery mobile */
-  .gallery { height: 300vh; }
+  .gallery { height: 250vh; }
   .gallery-sticky { padding-top: calc(var(--chrome-h) + 28px); }
   .gallery-head { padding-left: 24px; padding-right: 24px; }
   .gallery-track { padding-left: 24px; padding-right: 24px; gap: 32px; }
